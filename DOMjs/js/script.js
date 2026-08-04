@@ -20,18 +20,14 @@ greetBtn.addEventListener("click", function () {
 });
 
 // Change Box Colors
-box1.addEventListener("click", function () {
+box1.addEventListener("click", () => {
     box1.style.backgroundColor = "red";
 });
 
-box2.addEventListener("click", function () {
-    box2.style.backgroundColor = "blue";
-});
+box2.addEventListener("click", () => box2.style.backgroundColor = "blue");
 
 box3.addEventListener("click", function () {
     box3.style.backgroundColor = "green";
 });
 
-box4.addEventListener("click", function () {
-    box4.style.backgroundColor = "yellow";
-});
+box4.addEventListener("click",  () => box4.style.backgroundColor = "yellow");
