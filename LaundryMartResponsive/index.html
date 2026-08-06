@@ -30,9 +30,7 @@
                 <li><a href="#services">Services</a></li>
                 <li><a href="#about">About Us</a></li>
                 <li><a href="#contact">Contact Us</a></li>
-                <li class="username-item">
-                    <a href="#" id="username">Username</a>
-                </li>
+                <li class="username-item"><a href="#" id="username">Username</a></li>
             </ul>
         </nav>
     </header>
@@ -40,22 +38,10 @@
     <main>
         <section id="hero">
             <div>
-                <h2 class="hero-title">Experience the Best Laundry Service in Town!</h2>
-                <p>At <b>Laundry Mart,</b> we provide top-notch laundry services to keep your clothes fresh and clean.
-                    Our team of experts ensures that every garment is treated with care and returned to you in pristine
-                    condition.</p>
-                <p>Welcome to Laundry Mart, your trusted partner for professional laundry and dry cleaning services. We
-                    provide fast, reliable, and affordable solutions to keep your clothes looking fresh and spotless.
-                    Our experienced staff carefully handles every garment with the highest level of care. We use premium
-                    detergents and advanced cleaning techniques for the best results. From everyday clothing to delicate
-                    fabrics, we ensure every item is cleaned safely. Our convenient pickup and delivery service saves
-                    you valuable time and effort. Customer satisfaction is our top priority, and we strive to deliver
-                    exceptional service every time. With transparent pricing and quick turnaround, we make laundry
-                    simple and stress-free. Whether it's washing, ironing, or dry cleaning, we've got all your laundry
-                    needs covered. Book your service today and experience clean, fresh clothes delivered right to your
-                    doorstep.</p>
-
-                <a href="#book" class="booknow"><button>Book Now</button></a>
+                <h2>Revitalize Your Clothes with expert <span class="hero-title">Laundry Services!</span></h2>
+                <p>At <b>Laundry Mart,</b> we provide top-notch laundry services to keep your clothes fresh and clean. <br>Laundry Mart offers a range of services to detail and customer satisfaction.</p>
+               
+                <a href="#services" class="booknow"><button>Book Now</button></a>
             </div>
             <div>
                 <img src="images/laundry.png" alt="Laundry Service">
@@ -64,9 +50,9 @@
     </main>
     <div id="achivements">
         <h2>Our Achievements</h2>
-        <p><span class="counter" data-target="15">0</span>+<br>Laundry Services</p>
-        <p><span class="counter" data-target="240">0</span>+<br>Happy Customers</p>
-        <p><span class="counter" data-target="2">0</span>+<br>Years of Experience</p>
+        <p><span>15+</span><br>Laundry Services</p>
+        <p><span>240+</span><br>Happy Customers</p>
+        <p><span>2+ Yrs</span><br>Experience</p>
     </div>
 
     <section id="about">
@@ -220,7 +206,7 @@
                             <th>Price</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="cart-body">
                         <tr id="empty-row">
                             <td colspan="3">No Added Items</td>
                         </tr>
@@ -233,15 +219,15 @@
                 <p>Schedule your laundry service today!</p>
                 <form id="booking-form">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" required>
+                    <input type="text" id="name" placeholder="Enter Full Name" required>
                     <div class="row">
                         <div>
                             <label for="email">Email</label>
-                            <input type="email" id="email" required>
+                            <input type="email" id="email" placeholder="Email" required>
                         </div>
                         <div>
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" required>
+                            <input type="tel" id="phone" placeholder="Mobile No." required>
                         </div>
                     </div>
                     <input type="submit" value="Book Now">
@@ -323,8 +309,10 @@
         </div>
         <div class="footer-box">
             <h3>Contact</h3>
-            <p>mail@site.com</p>
-            <p>+91 91234 56780</p>
+            <ul>
+                <li><a href="mailto:info@laundrymart.com">info@laundrymart.com</a></li>
+                <li><a href="tel:9876543210">+91 91234 56780</a></li>
+            </ul>
         </div>
         <div class="footer-box">
             <h3>Follow Us</h3>

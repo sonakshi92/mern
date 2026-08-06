@@ -1,174 +1,176 @@
 /* *********************
-    NUMBER ANIMATION 
-  **********************/
+        ADD TO CART
+**********************/
 
-// Counter Animation
-const counters=document.querySelectorAll(".counter");
-const speed=100;
+const tbody = document.getElementById("cart-body");
+const addButtons = document.getElementsByClassName("add-item");
+const removeButtons = document.getElementsByClassName("remove-item");
 
-counters.forEach(counter=>{
-    const update=()=>{
-        const target=+counter.dataset.target;
-        const count=+counter.innerText;
-        const increment=Math.ceil(target/speed);
-        if(count<target){
-            counter.innerText=count+increment;
-            setTimeout(update,20);
-        }else{
-            counter.innerText=target;
-        }
-    };
-    update();
-});
-
-const achievement=document.querySelector("#achivements");
-const observer=new IntersectionObserver(entries=>{
-    if(entries[0].isIntersecting){
-        document.querySelectorAll(".counter").forEach(counter=>{
-            const target=+counter.dataset.target;
-            let count=0;
-            const timer=setInterval(()=>{
-                count++;
-                counter.innerText=count;
-                if(count>=target){
-                    clearInterval(timer);
-                }
-            },15);
-        });
-        observer.disconnect();
-    }
-});
-observer.observe(achievement);
-
-/* *********************
-        ADD TO CART 
-  **********************/
-
-
-//  Add to Cart
-const addButtons = document.querySelectorAll(".add-item");
-const removeButtons = document.querySelectorAll(".remove-item");
-
-const tbody = document.querySelector("#cart tbody");
 const totalPrice = document.getElementById("total-price");
-
 let cart = [];
 
-// Update Cart
 function updateCart() {
 
     tbody.innerHTML = "";
 
     if (cart.length === 0) {
-
         tbody.innerHTML = `
             <tr>
                 <td colspan="3">No Added Items</td>
             </tr>
         `;
-
         totalPrice.textContent = "0";
         return;
     }
 
     let total = 0;
 
-    cart.forEach((item, index) => {
-
-        total += item.price;
-
-        tbody.innerHTML += `
-            <tr>
-                <td>${index + 1}</td>
-                <td>${item.name}</td>
-                <td>₹${item.price}</td>
-            </tr>
+    // When item is added to cart
+    for (let i = 0; i < cart.length; i++) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${i + 1}</td>
+            <td>${cart[i].name}</td>
+            <td>₹${cart[i].price}</td>
         `;
-    });
-
+        tbody.appendChild(row);
+        total = total + cart[i].price;
+    }
     totalPrice.textContent = total;
 }
 
-// Add Item
-addButtons.forEach((button) => {
 
-    button.addEventListener("click", function () {
+/* Add Item */
+
+for (let i = 0; i < addButtons.length; i++) {
+    addButtons[i].addEventListener("click", function () {
         const li = this.closest("li");
-        const name = li.dataset.name;
-        const price = Number(li.dataset.price);
+        const itemName = li.dataset.name;
+        const itemPrice = Number(li.dataset.price);
 
-        // Prevent duplicate items
-        const alreadyAdded = cart.find(item => item.name === name);
-        if (alreadyAdded) {
+        // Check if item already exists
+        let exists = false;
+
+        for (let j = 0; j < cart.length; j++) {
+            if (cart[j].name === itemName) {
+                exists = true;
+                break;
+            }
+        }
+        if (exists) {
             return;
         }
+
+        // Add item
         cart.push({
-            name,
-            price
+            name: itemName,
+            price: itemPrice
         });
-        this.style.display = "none";
-        li.querySelector(".remove-item").style.display = "inline-block";
-        updateCart();
-    });
-});
 
-// Remove Item
-removeButtons.forEach((button) => {
-    button.addEventListener("click", function () {
+        // Change buttons
+        this.style.display = "none";
+        li.getElementsByClassName("remove-item")[0].style.display = "inline-block";
+
+        updateCart();
+
+    });
+
+}
+
+
+/* Remove Item */
+
+for (let i = 0; i < removeButtons.length; i++) {
+
+    removeButtons[i].addEventListener("click", function () {
+
         const li = this.closest("li");
-        const name = li.dataset.name;
-        cart = cart.filter(item => item.name !== name);
+        const itemName = li.dataset.name;
+
+        // Remove item using splice()
+        for (let j = 0; j < cart.length; j++) {
+
+            if (cart[j].name === itemName) {
+                cart.splice(j, 1);
+                break;
+            }
+
+        }
+        // Change buttons
         this.style.display = "none";
-        li.querySelector(".add-item").style.display = "inline-block";
+        li.getElementsByClassName("add-item")[0].style.display = "inline-block";
         updateCart();
     });
+}
+updateCart();
 
-});
 
+ 
 
 /* *********************
         EMAIL 
   **********************/
+
 const bookingForm = document.getElementById("booking-form");
+
 bookingForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    if(cart.length===0){
+    if (cart.length == 0) {
         alert("Please add at least one service.");
         return;
     }
-    const customerName=document.getElementById("name").value;
-    const email=document.getElementById("email").value;
-    const phone=document.getElementById("phone").value;
-    const services=cart.map(item=>item.name).join(", ");
-    const total=cart.reduce((sum,item)=>sum+item.price,0);
-    const params={
-        name:customerName,
-        email:email,
-        phone:phone,
-        services:services,
-        total:total
+ 
+    const customerName = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+
+    if (customerName == "") {
+        alert("Enter your name");
+        return;
+    }
+
+    if (email == "") {
+        alert("Enter your email");
+        return;
+    }
+
+    if (phone == "") {
+        alert("Enter phone number");
+        return;
+    }
+
+    let services = "";
+    let total = 0;
+
+    for (let i = 0; i < cart.length; i++) {
+        services = services + cart[i].name;
+        if (i < cart.length - 1) {
+            services = services + ", ";
+        }
+        total = total + cart[i].price;
+    }
+
+    const params = {
+        name: customerName,
+        email: email,
+        phone: phone,
+        services: services,
+        total: total
     };
-// console.log(params);
+
+    // Send email
     emailjs.send(
         "service_0ha3b9h",
         "template_8dvsf39",
         params
     )
-
-    .then(function(){
+    .then(function () {
         alert("Booking Successful!");
-        bookingForm.reset();
-        cart=[];
-        updateCart();
-        document.querySelectorAll(".remove-item").forEach(btn=>{
-            btn.style.display="none";
-        });
-        document.querySelectorAll(".add-item").forEach(btn=>{
-            btn.style.display="inline-block";
-        });
+        setTimeout(function () {
+            location.reload();
+        }, 1000);
     })
-    .catch(function(error){
+    .catch(function () {
         alert("Failed to send email.");
-        console.log(error);
     });
 });
