@@ -452,20 +452,7 @@ footer{
 /* Responsive */
 
 @media(max-width:768px){
-.newsletter{
-    flex-direction:column;
-    text-align:center;
-    padding:40px 20px;
-}
 
-.newsletter-right{
-    width:100%;
-    grid-template-columns:1fr;
-}
-footer{
-    flex-direction:column;
-    padding:40px 20px;
-}
 
 #hero{
     flex-direction:column-reverse;
@@ -499,7 +486,7 @@ nav ul{
     gap:20px;
 }
 
-#services{
+#services, .row{
     flex-direction:column;
 }
 
@@ -513,8 +500,20 @@ nav ul{
     width:100%;
     margin-top:10px;
 }
+
+.newsletter{
+    flex-direction:column;
+    text-align:center;
+    padding:40px 20px;
+}
+
 .newsletter-right{
+    width:100%;
     grid-template-columns:1fr;
+}
+footer{
+    flex-direction:column;
+    padding:40px 20px;
 }
 
 .newsletter-right button{
