@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="icon" href="images/laundry.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+        emailjs.init("Der1THNK-gMDKAYbW");
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div>
+                <img src="images/logo.png" class="logo" alt="Laundry Mart Logo" width="50" height="50">
+            </div>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li class="username-item">
+                    <a href="#" id="username">Username</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div>
+                <h2 class="hero-title">Experience the Best Laundry Service in Town!</h2>
+                <p>At <b>Laundry Mart,</b> we provide top-notch laundry services to keep your clothes fresh and clean.
+                    Our team of experts ensures that every garment is treated with care and returned to you in pristine
+                    condition.</p>
+                <p>Welcome to Laundry Mart, your trusted partner for professional laundry and dry cleaning services. We
+                    provide fast, reliable, and affordable solutions to keep your clothes looking fresh and spotless.
+                    Our experienced staff carefully handles every garment with the highest level of care. We use premium
+                    detergents and advanced cleaning techniques for the best results. From everyday clothing to delicate
+                    fabrics, we ensure every item is cleaned safely. Our convenient pickup and delivery service saves
+                    you valuable time and effort. Customer satisfaction is our top priority, and we strive to deliver
+                    exceptional service every time. With transparent pricing and quick turnaround, we make laundry
+                    simple and stress-free. Whether it's washing, ironing, or dry cleaning, we've got all your laundry
+                    needs covered. Book your service today and experience clean, fresh clothes delivered right to your
+                    doorstep.</p>
+
+                <a href="#services" class="booknow"><button>Book Now</button></a>
+            </div>
+            <div>
+                <img src="images/laundry.png" alt="Laundry Service">
+            </div>
+        </section>
+    </main>
+    <div id="achivements">
+        <h2>Our Achievements</h2>
+        <p><span class="counter" data-target="15">0</span>+<br>Laundry Services</p>
+        <p><span class="counter" data-target="240">0</span>+<br>Happy Customers</p>
+        <p><span class="counter" data-target="2">0</span>+<br>Years of Experience</p>
+    </div>
+
+    <section id="about">
+        <h2>About Us ❤️</h2>
+        <p>We are a leading laundry service provider, committed to delivering high-quality cleaning services to our
+            customeRs. Our team of professionals ensures that your clothes are treated with care and returned to you
+            fresh and clean.</p>
+        <p>Laundry Mart offers a range of services including wash & fold, dry cleaning, ironing, and convenient pickup &
+            delivery options. We pride ourselves on our attention to detail and customer satisfaction.</p><br>
+        <h3>Why Choose Us?</h3>
+        <p><b><u>Clean clothes, happy customers!🧺 </u></b></p>
+        <p> <i><b>Service Quality: </b></i>We use state-of-the-art equipment and eco-friendly detergents to ensure your
+            clothes are cleaned to the highest standards.</p>
+        <p> <i><b>Convenience: </b></i>Our pickup and delivery service saves you time and effort, making laundry day
+            hassle-free.</p>
+        <p> <i><b>Customer Satisfaction: </b></i>We value our customers and strive to exceed their expectations with
+            every service we provide.</p>
+    </section>
+    <section id="services">
+
+        <!-- Left Services -->
+        <div id="left-services">
+            <h2>Our Services</h2>
+            <p>Click on <strong>Add Item</strong> to add the services to your cart.</p>
+
+            <ul>
+                <li data-name="Dry Cleaning" data-price="200">
+                    <div class="service-info">
+                        <img src="images/shirt.png" alt="Dry Cleaning">
+                        <span>Dry Cleaning - ₹200</span>
+                    </div>
+                    <div class="service-btns">
+                        <button class="add-item">
+                            Add Item
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
+                        <button class="remove-item">
+                            Remove Item
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li data-name="Wash & Fold" data-price="100">
+                    <div class="service-info">
+                        <img src="images/basket.png" alt="Wash & Fold">
+                        <span>Wash & Fold - ₹100</span>
+                    </div>
+                    <div class="service-btns">
+                        <button class="add-item">
+                            Add Item
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
+                        <button class="remove-item">
+                            Remove Item
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li data-name="Ironing" data-price="30">
+                    <div class="service-info">
+                        <img src="images/iron.png" alt="Ironing">
+                        <span>Ironing - ₹30</span>
+                    </div>
+
+                    <div class="service-btns">
+                        <button class="add-item">
+                            Add Item
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
+
+                        <button class="remove-item">
+                            Remove Item
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li data-name="Stain Removal" data-price="500">
+                    <div class="service-info">
+                        <img src="images/stain.png" alt="Stain Removal">
+                        <span>Stain Removal - ₹500</span>
+                    </div>
+
+                    <div class="service-btns">
+                        <button class="add-item">
+                            Add Item
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
+
+                        <button class="remove-item">
+                            Remove Item
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li data-name="Leather & Suede Cleaning" data-price="999">
+                    <div class="service-info">
+                        <img src="images/leather.png" alt="Leather Cleaning">
+                        <span>Leather & Suede Cleaning - ₹999</span>
+                    </div>
+
+                    <div class="service-btns">
+                        <button class="add-item">
+                            Add Item
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
+
+                        <button class="remove-item">
+                            Remove Item
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                </li>
+
+                <li data-name="Wedding Dress Cleaning" data-price="2800">
+                    <div class="service-info">
+                        <img src="images/wedding.png" alt="Wedding Dress Cleaning">
+                        <span>Wedding Dress Cleaning - ₹2800</span>
+                    </div>
+                    <div class="service-btns">
+                        <button class="add-item">
+                            Add Item
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </button>
+                        <button class="remove-item">
+                            Remove Item
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </button>
+                    </div>
+                </li>
+
+            </ul>
+            <p>
+                <i class="fa-solid fa-circle-info"></i>
+                Add the items to your cart.
+            </p>
+        </div>
+
+        <!-- Right Services -->
+        <div id="right-services">
+            <div id="cart">
+                <h2>Added Items</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Service Name</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="empty-row">
+                            <td colspan="3">No Added Items</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Total Price : ₹<span id="total-price">0</span></h3>
+            </div>
+            <div id="booknow">
+                <h2>Book Now</h2>
+                <p>Schedule your laundry service today!</p>
+                <form id="booking-form">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                    <div class="row">
+                        <div>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div>
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    <input type="submit" value="Book Now">
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <i class="fa-solid fa-shirt"></i>
+            <h3>Premium Services</h3>
+            <p>
+                Elevate your wardrobe with our meticulous dry cleaning,
+                ensuring garments look and feel as good as new.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Quick Support</h3>
+            <p>
+                We're committed to providing prompt solutions to ensure
+                your experience is smooth and worry-free.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Hassle Free Delivery</h3>
+            <p>
+                Enjoy seamless service with our convenient pickup and
+                delivery options tailored to your schedule.
+            </p>
+        </div>
+
+        <div class="feature-box">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <h3>Affordable Prices</h3>
+            <p>
+                Experience exceptional care without breaking the bank—
+                our affordable prices make laundry day stress-free.
+            </p>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-left">
+            <h2>Subscribe to our newsletter.</h2>
+        </div>
+        <div class="newsletter-right">
+            <input type="text" placeholder="Full name">
+            <input type="email" placeholder="Email">
+            <button>Subscribe</button>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-box">
+            <img src="images/logo.png" alt="Laundry Mart Logo" width="100">
+            <h4>About us</h4>
+            <p>
+                One-stop solution for all laundry needs. <br>
+                Premium services and customer satisfaction.
+            </p>
+        </div>
+        <div class="footer-box" id="contact">
+            <h3>Important Links</h3>
+            <ul>
+                <li><a href="#about">About us</a></li>
+                <li><a href="#contact">Contact us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of use</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>mail@site.com</p>
+            <p>+91 91234 56780</p>
+        </div>
+        <div class="footer-box">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
